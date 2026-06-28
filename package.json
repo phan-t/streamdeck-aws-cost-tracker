@@ -1,0 +1,33 @@
+{
+  "name": "streamdeck-aws-cost-tracker",
+  "version": "0.1.0",
+  "description": "Elgato Stream Deck plugin showing your AWS month-to-date cost per profile, read from ~/.aws/credentials via the Cost Explorer API.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart tphan.awscost\"",
+    "lint": "tsc --noEmit",
+    "gen:icons": "node scripts/gen-icons.mjs"
+  },
+  "author": "TP Studios",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-cost-explorer": "^3.0.0",
+    "@aws-sdk/credential-providers": "^3.0.0",
+    "@elgato/streamdeck": "^1.0.0"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.1.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@rollup/plugin-commonjs": "^28.0.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^15.3.0",
+    "@rollup/plugin-terser": "^1.0.0",
+    "@rollup/plugin-typescript": "^12.1.0",
+    "@types/node": "^22.0.0",
+    "rollup": "^4.24.0",
+    "tslib": "^2.7.0",
+    "typescript": "^5.6.0"
+  }
+}

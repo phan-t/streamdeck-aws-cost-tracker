@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Profile">
+			<sdpi-select
+				setting="profile"
+				datasource="getProfiles"
+				placeholder="Select a profile"
+				loading="Reading ~/.aws…"
+			></sdpi-select>
+		</sdpi-item>
+
+		<sdpi-item label="Show as">
+			<sdpi-textfield setting="label" placeholder="Defaults to the profile name" maxlength="32"></sdpi-textfield>
+		</sdpi-item>
+
+		<sdpi-item label="Refresh">
+			<sdpi-select setting="refreshMinutes" default="360">
+				<option value="0">Manual (press to refresh)</option>
+				<option value="60">Every hour</option>
+				<option value="180">Every 3 hours</option>
+				<option value="360">Every 6 hours</option>
+				<option value="720">Every 12 hours</option>
+				<option value="1440">Once a day</option>
+			</sdpi-select>
+		</sdpi-item>
+
+		<sdpi-item label="How it works">
+			<div style="font-size: 11px; line-height: 1.4; opacity: 0.85">
+				Shows this month's cost so far (month-to-date) for the selected AWS
+				profile, read from <code>~/.aws/credentials</code> and
+				<code>~/.aws/config</code>. Press the key to refresh now. Each refresh is
+				one Cost Explorer request (about <b>$0.01</b>), and AWS only updates
+				billing data a few times a day — so every 6 hours is a good balance. The
+				profile needs the <code>ce:GetCostAndUsage</code> permission.
+			</div>
+		</sdpi-item>
+
+		<sdpi-item label="Dimmed key?">
+			<div style="font-size: 11px; line-height: 1.4; opacity: 0.85">
+				A dimmed key is showing the last good figure because the latest refresh
+				failed — press it to retry. With no figure yet it shows a hint:
+				<b>profile</b>/<b>creds</b> = check the profile;
+				<b>login</b> = renew SSO (<code>aws sso login</code>);
+				<b>access</b> = grant <code>ce:GetCostAndUsage</code>;
+				<b>offline</b>/<b>busy</b> = transient, it recovers on its own.
+			</div>
+		</sdpi-item>
+	</body>
+</html>

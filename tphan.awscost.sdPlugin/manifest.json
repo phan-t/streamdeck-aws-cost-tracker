@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"UUID": "tphan.awscost",
+	"Name": "AWS Cost Tracker",
+	"Version": "0.1.0.0",
+	"Author": "Tony Phan",
+	"Description": "Show your AWS month-to-date cost on a Stream Deck key. Reads the profiles in your ~/.aws/credentials and queries the Cost Explorer API — one key for a single account, one for two.",
+	"Category": "AWS Cost Tracker",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/icon",
+	"URL": "https://github.com/phan-t/streamdeck-aws-cost-tracker",
+	"SDKVersion": 2,
+	"Software": {
+		"MinimumVersion": "6.5"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		}
+	],
+	"Nodejs": {
+		"Version": "20",
+		"Debug": "enabled"
+	},
+	"CodePath": "bin/plugin.js",
+	"Actions": [
+		{
+			"Name": "Account Cost",
+			"UUID": "tphan.awscost.single",
+			"Icon": "imgs/actions/single/icon",
+			"Tooltip": "Month-to-date AWS cost for a single profile / account.",
+			"Controllers": [
+				"Keypad"
+			],
+			"PropertyInspectorPath": "ui/single.html",
+			"States": [
+				{
+					"Image": "imgs/actions/single/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Two Account Costs",
+			"UUID": "tphan.awscost.dual",
+			"Icon": "imgs/actions/dual/icon",
+			"Tooltip": "Month-to-date AWS cost for two profiles / accounts on one key.",
+			"Controllers": [
+				"Keypad"
+			],
+			"PropertyInspectorPath": "ui/dual.html",
+			"States": [
+				{
+					"Image": "imgs/actions/dual/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		}
+	]
+}

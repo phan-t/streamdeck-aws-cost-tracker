@@ -1,0 +1,7 @@
+node_modules/
+.claude/settings.local.json
+tphan.awscost.sdPlugin/bin/
+tphan.awscost.sdPlugin/logs/
+*.streamDeckPlugin
+*.log
+.DS_Store

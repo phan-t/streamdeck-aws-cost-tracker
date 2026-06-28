@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Profile 1">
+			<sdpi-select
+				setting="profileA"
+				datasource="getProfiles"
+				placeholder="Select a profile"
+				loading="Reading ~/.aws…"
+			></sdpi-select>
+		</sdpi-item>
+
+		<sdpi-item label="Show as">
+			<sdpi-textfield setting="labelA" placeholder="Defaults to the profile name" maxlength="32"></sdpi-textfield>
+		</sdpi-item>
+
+		<sdpi-item label="Profile 2">
+			<sdpi-select
+				setting="profileB"
+				datasource="getProfiles"
+				placeholder="Select a profile"
+				loading="Reading ~/.aws…"
+			></sdpi-select>
+		</sdpi-item>
+
+		<sdpi-item label="Show as">
+			<sdpi-textfield setting="labelB" placeholder="Defaults to the profile name" maxlength="32"></sdpi-textfield>
+		</sdpi-item>
+
+		<sdpi-item label="Refresh">
+			<sdpi-select setting="refreshMinutes" default="360">
+				<option value="0">Manual (press to refresh)</option>
+				<option value="60">Every hour</option>
+				<option value="180">Every 3 hours</option>
+				<option value="360">Every 6 hours</option>
+				<option value="720">Every 12 hours</option>
+				<option value="1440">Once a day</option>
+			</sdpi-select>
+		</sdpi-item>
+
+		<sdpi-item label="How it works">
+			<div style="font-size: 11px; line-height: 1.4; opacity: 0.85">
+				Shows this month's cost so far (month-to-date) for two AWS profiles on one
+				key, read from <code>~/.aws/credentials</code> and
+				<code>~/.aws/config</code>. Press the key to refresh now. Each refresh is
+				one Cost Explorer request per profile (about <b>$0.01</b> each), and AWS
+				only updates billing data a few times a day — so every 6 hours is a good
+				balance. Each profile needs the <code>ce:GetCostAndUsage</code> permission.
+			</div>
+		</sdpi-item>
+	</body>
+</html>
