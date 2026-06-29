@@ -8,6 +8,12 @@ your local `~/.aws` credentials. Two actions:
 - **Two Account Costs** — one key, two profiles stacked: each profile name over its
   month-to-date cost.
 
+<p align="center">
+  <img src="docs/keys.svg" alt="Example Stream Deck keys: a single-account key showing Production $1,284, and a two-account key stacking Production $1,284 over Staging $312." width="640">
+</p>
+
+<sub>Example keys — the **Account Cost** action (left) and **Two Account Costs** action (right).</sub>
+
 <sub>Not affiliated with Amazon Web Services.</sub>
 
 ## How it works
